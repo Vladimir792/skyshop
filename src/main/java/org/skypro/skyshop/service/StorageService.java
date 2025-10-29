@@ -50,6 +50,7 @@ public class StorageService {
         return articles.values();
     }
 
+
     /**
      * Возвращает единую коллекцию объектов для поиска
      */

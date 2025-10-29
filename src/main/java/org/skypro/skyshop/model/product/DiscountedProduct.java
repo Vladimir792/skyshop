@@ -2,6 +2,7 @@ package org.skypro.skyshop.model.product;
 
 import java.util.UUID;
 
+
 public class DiscountedProduct extends Product {
     private final int discountPercentage;  // Процент скидки
 

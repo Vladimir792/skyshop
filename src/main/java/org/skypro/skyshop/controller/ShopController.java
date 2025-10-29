@@ -15,6 +15,7 @@ public class ShopController {
     private final StorageService storageService;
     private final SearchService searchService;
 
+
     @Autowired
     public ShopController(StorageService storageService,
                           SearchService searchService) {

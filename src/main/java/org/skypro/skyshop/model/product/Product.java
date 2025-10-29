@@ -17,6 +17,7 @@ public abstract class Product implements Searchable {
         this.price = price;
     }
 
+
     @Override
     public UUID getId() {
         return id;
