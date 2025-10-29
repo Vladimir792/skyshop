@@ -1,0 +1,30 @@
+package org.skypro.skyshop.service;
+
+import org.skypro.skyshop.model.search.Searchable;
+import org.skypro.skyshop.model.search.SearchResult;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+public class SearchService {
+    private final StorageService storageService;
+
+    public SearchService(StorageService storageService) {
+        this.storageService = storageService;
+    }
+
+    /**
+     * Выполнение поиска по шаблону
+     *
+     * @param pattern ключевое слово для поиска
+     * @return коллекция результатов поиска
+     */
+    public List<SearchResult> search(String pattern) {
+        return storageService.getAllSearchables().stream()
+                .filter(item -> item.getSearchTerm().contains(pattern))
+                .map(SearchResult::fromSearchable)
+                .collect(Collectors.toList());
+    }
+}
