@@ -7,6 +7,7 @@ public class SimpleProduct extends Product {
         super(id, name, price);
     }
 
+
     @Override
     public boolean isSpecial() {
         return false;              // Обычные товары не являются специальными
