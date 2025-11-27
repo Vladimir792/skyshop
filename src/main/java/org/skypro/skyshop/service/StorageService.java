@@ -1,63 +1,47 @@
 package org.skypro.skyshop.service;
 
-import org.skypro.skyshop.model.article.Article;
-import org.skypro.skyshop.model.product.DiscountedProduct;
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.product.SimpleProduct;
-import org.skypro.skyshop.model.search.Searchable;
 import org.springframework.stereotype.Service;
 
-import java.util.*;
+import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.Optional;
 
 @Service
 public class StorageService {
-    // Хранение товаров
+    // Хранилище продуктов (ключ - уникальный идентификатор продукта)
     private final Map<UUID, Product> products = new ConcurrentHashMap<>();
 
-    // Хранение статей
-    private final Map<UUID, Article> articles = new ConcurrentHashMap<>();
-
-    /**
-     * Инициализация тестовых данных
-     */
     public StorageService() {
-        initializeTestData();
+        // Тестовая инициализация данных
+        UUID product1Id = UUID.fromString("123e4567-e89b-12d3-a456-426655440000");
+        products.put(product1Id, new SimpleProduct(product1Id, "Apple iPhone 13 Pro Max", 120_000));
+
+        UUID product2Id = UUID.fromString("aabbccdd-eeff-4444-aaaa-bbbbccccdddd");
+        products.put(product2Id, new SimpleProduct(product2Id, "Samsung Galaxy S22 Ultra", 100_000));
     }
 
-    private void initializeTestData() {
-        UUID uuid = UUID.randomUUID();
-        products.put(uuid, new SimpleProduct(uuid, "Хлеб", 50));
+    // Методы для взаимодействия с хранилищем ...
 
-        uuid = UUID.randomUUID();
-        products.put(uuid, new DiscountedProduct(uuid, "Сыр", 100, 20));
-
-        uuid = UUID.randomUUID();
-        articles.put(uuid, new Article(uuid, "Новости технологий", "Сегодня анонсирована новая технология."));
+    // Метод получения продукта по его идентификатору
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(products.get(id));
     }
 
-    /**
-     * Получение списка всех товаров
-     */
-    public Collection<Product> getAllProducts() {
+    // Получаем все продукты
+    public Iterable<Product> getAllProducts() {
         return products.values();
     }
 
-    /**
-     * Получение списка всех статей
-     */
-    public Collection<Article> getAllArticles() {
-        return articles.values();
+    // Добавляет продукт в хранилище
+    public void addProduct(Product product) {
+        products.put(product.getId(), product);
     }
 
-
-    /**
-     * Возвращает единую коллекцию объектов для поиска
-     */
-    public List<Searchable> getAllSearchables() {
-        List<Searchable> allItems = new ArrayList<>(products.size() + articles.size());
-        allItems.addAll(products.values());
-        allItems.addAll(articles.values());
-        return allItems;
+    // Удаляет продукт по его идентификатору
+    public boolean removeProduct(UUID id) {
+        return products.remove(id) != null;
     }
 }

@@ -7,16 +7,15 @@ import java.util.Objects;
 import java.util.UUID;
 
 public abstract class Product implements Searchable {
-    private final UUID id;          // Идентификатор продукта
-    private final String name;      // Название товара
-    private final int price;        // Цена товара
+    private final UUID id;
+    private final String name;
+    private final int price;
 
     protected Product(UUID id, String name, int price) {
         this.id = id;
         this.name = name;
         this.price = price;
     }
-
 
     @Override
     public UUID getId() {
@@ -31,12 +30,12 @@ public abstract class Product implements Searchable {
         return price;
     }
 
-    public abstract boolean isSpecial();  // Признак специального товара
+    public abstract boolean isSpecial();
 
     @JsonIgnore
     @Override
     public String getSearchTerm() {
-        return name;                  // Поиск осуществляется по имени товара
+        return name;
     }
 
     @JsonIgnore
