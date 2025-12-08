@@ -2,7 +2,6 @@ package org.skypro.skyshop.controller;
 
 import org.skypro.skyshop.model.UserBasket;
 import org.skypro.skyshop.service.BasketService;
-import org.skypro.skyshop.service.StorageService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,15 +13,19 @@ import java.util.UUID;
 
 @RestController
 public class ShopController {
-    private final StorageService storageService;
     private final BasketService basketService;
 
     @Autowired
-    public ShopController(StorageService storageService, BasketService basketService) {
-        this.storageService = storageService;
+    public ShopController(BasketService basketService) {
         this.basketService = basketService;
     }
 
+    /**
+     * Обработчик GET-запроса для добавления товара в корзину.
+     *
+     * @param id Идентификатор товара
+     * @return Сообщение об успешном добавлении или ошибка, если товар не найден
+     */
     @GetMapping("/basket/{id}")
     public ResponseEntity<String> addProduct(@PathVariable("id") UUID id) {
         try {
@@ -33,8 +36,14 @@ public class ShopController {
         }
     }
 
+    /**
+     * Обработчик GET-запроса для получения текущего состояния корзины.
+     *
+     * @return Пользовательская корзина с информацией обо всех товарах и суммой покупки
+     */
     @GetMapping("/basket")
-    public UserBasket getUserBasket() {
-        return basketService.getUserBasket();
+    public ResponseEntity<UserBasket> getUserBasket() {
+        UserBasket userBasket = basketService.getUserBasket();
+        return new ResponseEntity<>(userBasket, HttpStatus.OK);
     }
 }

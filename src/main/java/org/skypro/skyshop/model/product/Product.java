@@ -30,38 +30,39 @@ public abstract class Product implements Searchable {
         return price;
     }
 
-    public abstract boolean isSpecial();
+    public abstract boolean isSpecial(); // Абстрактный метод, реализация зависит от подкласса
 
     @JsonIgnore
     @Override
     public String getSearchTerm() {
-        return name;
+        return name; // Вернем имя товара для поисковых целей
     }
 
     @JsonIgnore
     @Override
     public String getContentType() {
-        return "PRODUCT";
+        return "PRODUCT"; // Тип сущности - PRODUCT
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof Product that)) return false;
-        return id.equals(that.id);
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Product product = (Product) o;
+        return id.equals(product.id); // Равенство определяется уникальным ID
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return Objects.hash(id); // Хэш-код вычисляется по полю id
     }
 
     @Override
     public String toString() {
-        return "Товар{" +
-                "ID=" + id +
-                ", название='" + name + '\'' +
-                ", цена=" + price +
+        return "Product{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", price=" + price +
                 '}';
     }
 }
