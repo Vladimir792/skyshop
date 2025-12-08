@@ -2,9 +2,8 @@ package org.skypro.skyshop.model.product;
 
 import java.util.UUID;
 
-
 public class DiscountedProduct extends Product {
-    private final int discountPercentage;  // Процент скидки
+    private final int discountPercentage;
 
     public DiscountedProduct(UUID id, String name, int basePrice, int discountPercentage) {
         super(id, name, calculateDiscountedPrice(basePrice, discountPercentage));
@@ -17,7 +16,7 @@ public class DiscountedProduct extends Product {
 
     @Override
     public boolean isSpecial() {
-        return true;              // Товары со скидкой относятся к специальным товарам
+        return true;
     }
 
     @Override

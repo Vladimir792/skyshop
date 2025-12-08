@@ -3,14 +3,13 @@ package org.skypro.skyshop.model.article;
 import org.skypro.skyshop.model.search.Searchable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-
 import java.util.Objects;
 import java.util.UUID;
 
 public class Article implements Searchable {
-    private final UUID id;           // Идентификатор статьи
-    private final String title;      // Заголовок статьи
-    private final String content;    // Содержимое статьи
+    private final UUID id;
+    private final String title;
+    private final String content;
 
     public Article(UUID id, String title, String content) {
         this.id = id;
@@ -34,7 +33,7 @@ public class Article implements Searchable {
     @JsonIgnore
     @Override
     public String getSearchTerm() {
-        return title + " " + content; // Поисковая фраза состоит из заголовка и содержимого
+        return title + " " + content;
     }
 
     @JsonIgnore
