@@ -1,5 +1,6 @@
 package org.skypro.skyshop.service;
 
+import org.skypro.skyshop.exception.NoSuchProductException;
 import org.skypro.skyshop.model.article.Article;
 import org.skypro.skyshop.model.product.DiscountedProduct;
 import org.skypro.skyshop.model.product.Product;
@@ -7,12 +8,7 @@ import org.skypro.skyshop.model.product.SimpleProduct;
 import org.skypro.skyshop.model.search.Searchable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 @Service
@@ -60,7 +56,7 @@ public class StorageService {
      * @return Обёртка Optional, содержащая товар или пустое значение, если товар не найден
      */
     public Optional<Product> getProductById(UUID id) {
-        return Optional.ofNullable(products.get(id));
+        return Optional.ofNullable(Optional.ofNullable(products.get(id)).orElseThrow(() -> new NoSuchProductException("Товар с ID " + id + " не найден")));
     }
 
     /**
