@@ -1,4 +1,4 @@
-package org.skypro.skyshop.service;
+package org.skypro.skyshop.test;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -11,6 +11,8 @@ import org.skypro.skyshop.model.UserBasket;
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.product.SimpleProduct;
 import org.skypro.skyshop.model.basket.ProductBasket;
+import org.skypro.skyshop.service.BasketService;
+import org.skypro.skyshop.service.StorageService;
 
 import java.util.*;
 

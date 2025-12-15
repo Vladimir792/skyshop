@@ -1,4 +1,4 @@
-package org.skypro.skyshop.service;
+package org.skypro.skyshop.test;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -7,8 +7,9 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.skypro.skyshop.model.search.Searchable;
 import org.skypro.skyshop.model.article.Article;
-import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.product.SimpleProduct;
+import org.skypro.skyshop.service.SearchService;
+import org.skypro.skyshop.service.StorageService;
 
 import java.util.ArrayList;
 import java.util.List;
