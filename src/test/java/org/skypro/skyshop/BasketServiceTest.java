@@ -1,4 +1,4 @@
-package org.skypro.skyshop.test;
+package org.skypro.skyshop;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

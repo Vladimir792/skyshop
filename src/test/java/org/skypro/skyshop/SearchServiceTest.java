@@ -1,4 +1,4 @@
-package org.skypro.skyshop.test;
+package org.skypro.skyshop;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,7 +35,7 @@ public class SearchServiceTest {
     public void testSearchWhenNoObjectsInStorage() {
         when(storageService.getAllSearchables()).thenReturn(new ArrayList<>());
 
-        List<Searchable> result = searchService.search("test");
+        List<Searchable> result = searchService.search("Test");
 
         assertEquals(0, result.size());
     }
@@ -48,7 +48,7 @@ public class SearchServiceTest {
 
         when(storageService.getAllSearchables()).thenReturn(searchables);
 
-        List<Searchable> result = searchService.search("test");
+        List<Searchable> result = searchService.search("Test");
 
         assertEquals(0, result.size());
     }
@@ -62,7 +62,7 @@ public class SearchServiceTest {
 
         when(storageService.getAllSearchables()).thenReturn(searchables);
 
-        List<Searchable> result = searchService.search("test");
+        List<Searchable> result = searchService.search("Test");
 
         assertEquals(1, result.size());
         assertEquals("Test Product", result.get(0).getSearchTerm());
